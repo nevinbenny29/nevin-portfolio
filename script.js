@@ -74,7 +74,6 @@ function enableTilt(elements, maxTiltDeg, liftPx) {
 
         });
 
-
         el.addEventListener("mouseleave", function () {
 
             el.style.transform = "";
@@ -86,7 +85,9 @@ function enableTilt(elements, maxTiltDeg, liftPx) {
 }
 
 
-// Apply tilt to existing elements
+// =========================
+// APPLY TILT TO EXISTING ELEMENTS
+// =========================
 
 enableTilt(
     document.querySelectorAll(".skill-card"),
@@ -109,11 +110,8 @@ const contactForm =
     document.querySelector("#contact-form");
 
 
-// TODO:
-// Replace this with your real WhatsApp number.
+// Replace with your real WhatsApp number.
 // Country code + number.
-// Example:
-// 91XXXXXXXXXX
 
 const whatsappNumber =
     "919496905884";
@@ -137,14 +135,11 @@ if (contactForm) {
                     "#contact-message"
                 ).value;
 
-
             const text =
                 `Hi, I'm ${name}. ${message}`;
 
-
             const whatsappURL =
                 `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
-
 
             window.open(
                 whatsappURL,
@@ -161,13 +156,12 @@ if (contactForm) {
 // LOAD PROJECTS FROM BACKEND
 // =========================
 
-async function loadProjects() 
+async function loadProjects() {
 
     const container =
         document.querySelector(
             "#projects-container"
         );
-
 
     if (!container) {
 
@@ -179,7 +173,6 @@ async function loadProjects()
 
     }
 
-
     try {
 
         console.log(
@@ -187,13 +180,19 @@ async function loadProjects()
         );
 
 
-      const response =
-    await fetch(
-        "https://nevin-portfolio-pyh6.onrender.com/api/projects"
-    );
+        // =========================
+        // CONNECT TO LIVE FASTAPI
+        // =========================
+
+        const response =
+            await fetch(
+                "https://nevin-portfolio-pyh6.onrender.com/api/projects"
+            );
 
 
-        // Check HTTP response
+        // =========================
+        // CHECK RESPONSE
+        // =========================
 
         if (!response.ok) {
 
@@ -204,7 +203,9 @@ async function loadProjects()
         }
 
 
-        // Convert response to JSON
+        // =========================
+        // CONVERT RESPONSE TO JSON
+        // =========================
 
         const projects =
             await response.json();
@@ -216,12 +217,16 @@ async function loadProjects()
         );
 
 
-        // Clear loading message
+        // =========================
+        // CLEAR LOADING MESSAGE
+        // =========================
 
         container.innerHTML = "";
 
 
-        // Check if projects exist
+        // =========================
+        // CHECK PROJECTS
+        // =========================
 
         if (
             !Array.isArray(projects) ||
@@ -236,9 +241,11 @@ async function loadProjects()
         }
 
 
-        // Create project cards
+        // =========================
+        // CREATE PROJECT CARDS
+        // =========================
 
-        projects.forEach(function (project)) {
+        projects.forEach(function (project) {
 
             const card =
                 document.createElement("div");
@@ -248,8 +255,9 @@ async function loadProjects()
                 "project-card";
 
 
-            // Convert technology array
-            // into: Python • AI
+            // =========================
+            // TECHNOLOGIES
+            // =========================
 
             let technologies = "";
 
@@ -267,44 +275,84 @@ async function loadProjects()
             }
 
 
-            // Create card HTML
+            // =========================
+            // PROJECT CARD HTML
+            // =========================
 
-          card.innerHTML = `
-    <div class="project-image">
-        Project Image
-    </div>
+            card.innerHTML = `
 
-    <div class="project-info">
-        <h3>${project.name}</h3>
+                <div class="project-image">
+                    Project Image
+                </div>
 
-        <p class="project-desc">
-            ${project.description}
-        </p>
+                <div class="project-info">
 
-        <p class="project-tech">
-            ${technologies}
-        </p>
+                    <h3>
+                        ${project.name}
+                    </h3>
 
-        <div class="project-buttons">
+                    <p class="project-desc">
+                        ${project.description}
+                    </p>
 
-            ${
-                project.github
-                    ? `<a href="${project.github}" class="btn-github" target="_blank" rel="noopener noreferrer">GitHub</a>`
-                    : ""
-            }
+                    <p class="project-tech">
+                        ${technologies}
+                    </p>
 
-            ${
-                project.demo
-                    ? `<a href="${project.demo}" class="btn-demo" target="_blank" rel="noopener noreferrer">Live Demo</a>`
-                    : ""
-            }
+                    <div class="project-buttons">
 
-        </div>
-    </div>
-`;  
 
-        // Enable 3D tilt
-        // on newly-created cards
+                        ${
+                            project.github
+                                ? `
+                                    <a
+                                        href="${project.github}"
+                                        class="btn-github"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        GitHub
+                                    </a>
+                                `
+                                : ""
+                        }
+
+
+                        ${
+                            project.demo
+                                ? `
+                                    <a
+                                        href="${project.demo}"
+                                        class="btn-demo"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        Live Demo
+                                    </a>
+                                `
+                                : ""
+                        }
+
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+            // =========================
+            // ADD CARD TO PAGE
+            // =========================
+
+            container.appendChild(card);
+
+        });
+
+
+        // =========================
+        // ENABLE 3D TILT
+        // =========================
 
         enableTilt(
             document.querySelectorAll(
@@ -321,6 +369,10 @@ async function loadProjects()
 
     }
 
+
+    // =========================
+    // ERROR HANDLING
+    // =========================
 
     catch (error) {
 
