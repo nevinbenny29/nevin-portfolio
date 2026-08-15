@@ -116,7 +116,7 @@ const contactForm =
 // 91XXXXXXXXXX
 
 const whatsappNumber =
-    "91XXXXXXXXXX";
+    "919496905884";
 
 
 if (contactForm) {
@@ -269,13 +269,12 @@ async function loadProjects()
 
             // Create card HTML
 
-            card.innerHTML = `
+          card.innerHTML = `
     <div class="project-image">
         Project Image
     </div>
 
     <div class="project-info">
-
         <h3>${project.name}</h3>
 
         <p class="project-desc">
@@ -288,29 +287,21 @@ async function loadProjects()
 
         <div class="project-buttons">
 
-            <a
-                href="${project.github || '#'}"
-                class="btn-github"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                GitHub
-            </a>
+            ${
+                project.github
+                    ? `<a href="${project.github}" class="btn-github" target="_blank" rel="noopener noreferrer">GitHub</a>`
+                    : ""
+            }
 
-            <a
-                href="${project.demo || '#'}"
-                class="btn-demo"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Live Demo
-            </a>
+            ${
+                project.demo
+                    ? `<a href="${project.demo}" class="btn-demo" target="_blank" rel="noopener noreferrer">Live Demo</a>`
+                    : ""
+            }
 
         </div>
-
     </div>
-`;
-
+`;  
 
         // Enable 3D tilt
         // on newly-created cards
