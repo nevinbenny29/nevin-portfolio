@@ -187,10 +187,10 @@ async function loadProjects() {
         );
 
 
-        const response =
-            await fetch(
-                "http://127.0.0.1:8000/api/projects"
-            );
+      const response =
+    await fetch(
+        "https://nevin-portfolio-pyh6.onrender.com/api/projects"
+    );
 
 
         // Check HTTP response
