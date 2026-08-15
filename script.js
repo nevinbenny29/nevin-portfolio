@@ -161,7 +161,7 @@ if (contactForm) {
 // LOAD PROJECTS FROM BACKEND
 // =========================
 
-async function loadProjects() {
+async function loadProjects() 
 
     const container =
         document.querySelector(
@@ -238,7 +238,7 @@ async function loadProjects() {
 
         // Create project cards
 
-        projects.forEach(function (project) {
+        projects.forEach(function (project)) {
 
             const card =
                 document.createElement("div");
@@ -270,55 +270,46 @@ async function loadProjects() {
             // Create card HTML
 
             card.innerHTML = `
+    <div class="project-image">
+        Project Image
+    </div>
 
-                <div class="project-image">
-                    Project Image
-                </div>
+    <div class="project-info">
 
-                <div class="project-info">
+        <h3>${project.name}</h3>
 
-                    <h3>
-                        ${project.name}
-                    </h3>
+        <p class="project-desc">
+            ${project.description}
+        </p>
 
-                    <p class="project-desc">
-                        ${project.description}
-                    </p>
+        <p class="project-tech">
+            ${technologies}
+        </p>
 
-                    <p class="project-tech">
-                        ${technologies}
-                    </p>
+        <div class="project-buttons">
 
-                    <div class="project-buttons">
+            <a
+                href="${project.github || '#'}"
+                class="btn-github"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                GitHub
+            </a>
 
-                        <a
-                            href="#"
-                            class="btn-github"
-                            onclick="return false;"
-                        >
-                            GitHub
-                        </a>
+            <a
+                href="${project.demo || '#'}"
+                class="btn-demo"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Live Demo
+            </a>
 
-                        <a
-                            href="#"
-                            class="btn-demo"
-                            onclick="return false;"
-                        >
-                            Live Demo
-                        </a>
+        </div>
 
-                    </div>
-
-                </div>
-
-            `;
-
-
-            // Add card to page
-
-            container.appendChild(card);
-
-        });
+    </div>
+`;
 
 
         // Enable 3D tilt

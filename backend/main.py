@@ -32,6 +32,8 @@ def get_projects():
             "id": 2,
             "name": "Portfolio Website",
             "description": "My personal portfolio website.",
-            "technology": ["HTML", "CSS", "JavaScript"]
+            "technology": ["HTML", "CSS", "JavaScript"],
+            "github": "https://github.com/nevinbenny29/nevin-portfolio",
+            "demo": "https://nevin-portfolio-orcin.vercel.app"
         }
     ]
